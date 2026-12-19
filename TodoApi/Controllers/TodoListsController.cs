@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using TodoApi.Data;
+using TodoApi.DTOs;
+using TodoApi.Services;
 
 namespace TodoApi.Controllers;
 
@@ -8,23 +8,35 @@ namespace TodoApi.Controllers;
 [Route("api/[controller]")]
 public class TodoListsController : ControllerBase
 {
-    private readonly AppDbContext _db;
-    public TodoListsController(AppDbContext db) => _db = db;
+    private readonly ITodoListService _service;
+    public TodoListsController(ITodoListService service) => _service = service;
 
     [HttpGet]
-    public async Task<IActionResult> GetAll()
-        => Ok(await _db.TodoLists
-            .Include(tl => tl.User)
-            .Include(tl => tl.Items)
-            .ToListAsync());
+    public async Task<ActionResult<IEnumerable<TodoListDto>>> GetAll()
+        => Ok(await _service.GetAllAsync());
 
-    [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(int id)
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<TodoListDto>> GetById(int id)
+        => Ok(await _service.GetByIdAsync(id));
+
+    [HttpPost]
+    public async Task<ActionResult<TodoListDto>> Create(TodoListCreateDto dto)
     {
-        var list = await _db.TodoLists
-            .Include(tl => tl.User)
-            .Include(tl => tl.Items)
-            .FirstOrDefaultAsync(tl => tl.Id == id);
-        return list is null ? NotFound() : Ok(list);
+        var created = await _service.CreateAsync(dto);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Update(int id, TodoListUpdateDto dto)
+    {
+        await _service.UpdateAsync(id, dto);
+        return NoContent();
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        await _service.DeleteAsync(id);
+        return NoContent();
     }
 }

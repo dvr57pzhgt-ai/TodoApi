@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using TodoApi.Data;
+using TodoApi.DTOs;
+using TodoApi.Services;
 
 namespace TodoApi.Controllers;
 
@@ -8,21 +8,35 @@ namespace TodoApi.Controllers;
 [Route("api/[controller]")]
 public class CategoriesController : ControllerBase
 {
-    private readonly AppDbContext _db;
-    public CategoriesController(AppDbContext db) => _db = db;
+    private readonly ICategoryService _service;
+    public CategoriesController(ICategoryService service) => _service = service;
 
     [HttpGet]
-    public async Task<IActionResult> GetAll()
-        => Ok(await _db.Categories
-            .Include(c => c.Items)
-            .ToListAsync());
+    public async Task<ActionResult<IEnumerable<CategoryDto>>> GetAll()
+        => Ok(await _service.GetAllAsync());
 
-    [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(int id)
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<CategoryDto>> GetById(int id)
+        => Ok(await _service.GetByIdAsync(id));
+
+    [HttpPost]
+    public async Task<ActionResult<CategoryDto>> Create(CategoryCreateDto dto)
     {
-        var category = await _db.Categories
-            .Include(c => c.Items)
-            .FirstOrDefaultAsync(c => c.Id == id);
-        return category is null ? NotFound() : Ok(category);
+        var created = await _service.CreateAsync(dto);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Update(int id, CategoryUpdateDto dto)
+    {
+        await _service.UpdateAsync(id, dto);
+        return NoContent();
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        await _service.DeleteAsync(id);
+        return NoContent();
     }
 }

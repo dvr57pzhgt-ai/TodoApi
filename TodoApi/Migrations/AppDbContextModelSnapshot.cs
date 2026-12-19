@@ -37,33 +37,6 @@ namespace TodoApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "Работа"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "Личное"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "Учёба"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Name = "Дом"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Name = "Здоровье"
-                        });
                 });
 
             modelBuilder.Entity("TodoApi.Models.TodoItem", b =>
@@ -100,58 +73,6 @@ namespace TodoApi.Migrations
                     b.HasIndex("TodoListId");
 
                     b.ToTable("TodoItems");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CategoryId = 1,
-                            Description = "Квартальный отчёт",
-                            DueDate = new DateTime(2025, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsCompleted = false,
-                            Title = "Подготовить отчёт",
-                            TodoListId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            CategoryId = 2,
-                            Description = "Молоко, хлеб, яйца",
-                            DueDate = new DateTime(2025, 1, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsCompleted = true,
-                            Title = "Купить продукты",
-                            TodoListId = 4
-                        },
-                        new
-                        {
-                            Id = 3,
-                            CategoryId = 3,
-                            Description = "Глава 3 учебника",
-                            DueDate = new DateTime(2025, 1, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsCompleted = false,
-                            Title = "Прочитать главу",
-                            TodoListId = 3
-                        },
-                        new
-                        {
-                            Id = 4,
-                            CategoryId = 4,
-                            Description = "На кухне",
-                            DueDate = new DateTime(2025, 1, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsCompleted = false,
-                            Title = "Починить кран",
-                            TodoListId = 2
-                        },
-                        new
-                        {
-                            Id = 5,
-                            CategoryId = 5,
-                            Description = "Утренняя пробежка",
-                            DueDate = new DateTime(2025, 1, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            IsCompleted = true,
-                            Title = "Пробежка 5 км",
-                            TodoListId = 5
-                        });
                 });
 
             modelBuilder.Entity("TodoApi.Models.TodoList", b =>
@@ -177,43 +98,6 @@ namespace TodoApi.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("TodoLists");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CreatedAt = new DateTime(2025, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "Рабочие задачи",
-                            UserId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            CreatedAt = new DateTime(2025, 1, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "Домашние дела",
-                            UserId = 2
-                        },
-                        new
-                        {
-                            Id = 3,
-                            CreatedAt = new DateTime(2025, 1, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "Учебный план",
-                            UserId = 3
-                        },
-                        new
-                        {
-                            Id = 4,
-                            CreatedAt = new DateTime(2025, 1, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "Покупки",
-                            UserId = 4
-                        },
-                        new
-                        {
-                            Id = 5,
-                            CreatedAt = new DateTime(2025, 1, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Title = "Спорт и здоровье",
-                            UserId = 5
-                        });
                 });
 
             modelBuilder.Entity("TodoApi.Models.User", b =>
@@ -235,38 +119,6 @@ namespace TodoApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Email = "alexey@example.com",
-                            Name = "Алексей Иванов"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Email = "maria@example.com",
-                            Name = "Мария Петрова"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Email = "dmitry@example.com",
-                            Name = "Дмитрий Сидоров"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Email = "elena@example.com",
-                            Name = "Елена Козлова"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Email = "ivan@example.com",
-                            Name = "Иван Новиков"
-                        });
                 });
 
             modelBuilder.Entity("TodoApi.Models.TodoItem", b =>
